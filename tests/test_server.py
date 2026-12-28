@@ -363,7 +363,7 @@ def test_the_patches_of_mobile_support_say_where_sdl2_is_built(
     preview = post(page, '/api/preview', {
         'source': version('2.3.2'), 'patches': ['mobile-support']}).json()
     assert [file['path'] for file in preview['files']] == [
-        'setup.py', 'tools/build_mobile_dependencies.py',
+        'kivy/clock.py', 'setup.py', 'tools/build_mobile_dependencies.py',
         'tools/repair_mobile_wheel.py']
     # As the patch says it: no folder of this machine is on the page.
     assert preview['cibuildwheel']['ios']['environment'][

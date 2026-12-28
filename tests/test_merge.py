@@ -345,7 +345,7 @@ def test_mobile_support_builds_ios_and_android_with_cibuildwheel(
         assert not wheels.is_for(version), version
     merged = merge.merge([wheels], '2.3.2', tmp_path / 'patch')
     assert [file.path for file in merged.files] == [
-        'setup.py', 'tools/build_mobile_dependencies.py',
+        'kivy/clock.py', 'setup.py', 'tools/build_mobile_dependencies.py',
         'tools/repair_mobile_wheel.py']
     for platform in ('ios', 'android'):
         table = merged.cibuildwheel[platform]
