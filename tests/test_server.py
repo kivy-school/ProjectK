@@ -132,7 +132,7 @@ def test_preview_lists_the_merged_patch(page: Client) -> None:
         'source': version('2.3.1'), 'patches': ['kivy-vulkan']}).json()
     assert preview['version'] == '2.3.1'
     assert preview['offered'] == [
-        'cython-lang', 'kivy-vulkan/external-providers',
+        'clock-maxfps', 'cython-lang', 'kivy-vulkan/external-providers',
         'kivy-vulkan/image-save', 'kivy-vulkan/no-sdl',
         'mobile-support/wheels']
     assert preview['files'] == [

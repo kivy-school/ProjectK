@@ -292,6 +292,31 @@ def test_kivy_vulkan_is_for_2_3_1_and_what_comes_after() -> None:
         list(vulkan.leaves()))
 
 
+def test_the_clock_keeps_to_maxfps_on_every_2_3_from_2_3_1(
+        tmp_path: Path) -> None:
+    tree = patch_sets.discover(patch_sets_root())
+    clock = {node.name: node for node in tree}['clock-maxfps']
+    assert not clock.is_group
+    for version in ('2.3.1', '2.3.2', '2.3.3.dev0', '2.3.3'):
+        assert clock.is_for(version), version
+    # Kivy 3 has both changes itself.
+    for version in ('2.3.0', '3.0.0.dev0', '3.0.0'):
+        assert not clock.is_for(version), version
+    # The clock is not changed without the animation: each one that starts
+    # would hold a frame for two refreshes of the display.
+    merged = merge.merge([clock], '2.3.2', tmp_path / 'patch')
+    assert [(file.path, file.change) for file in merged.files] == [
+        ('kivy/animation.py', 'patched'), ('kivy/clock.py', 'patched')]
+    assert merged.cibuildwheel == {}
+    # With mobile-support, which patches the clock too: both say their own.
+    both = merge.merge(patch_sets.select(
+        tree, ['clock-maxfps', 'mobile-support'], '2.3.2'), '2.3.2',
+        tmp_path / 'both')
+    shared = {file.path: file for file in both.files}['kivy/clock.py']
+    assert shared.patches == ['clock-maxfps', 'mobile-support/wheels']
+    assert shared.change == 'patched'
+
+
 def test_the_builder_and_the_parser_are_built_for_the_releases_they_fit(
         tmp_path: Path) -> None:
     tree = patch_sets.discover(patch_sets_root())
